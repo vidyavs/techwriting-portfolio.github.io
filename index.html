@@ -1,1 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Portfolio of P V Vidya, Senior Analyst — Technical Writer.">
+<title>P V Vidya — Senior Analyst · Technical Writer</title>
+<style>
+:root{
+  --bg:#f7f8fa;--surface:#fff;--surface-2:#f0f3f7;--text:#17212f;--muted:#596779;
+  --line:#dce2e9;--accent:#315f91;--accent-strong:#244b76;--accent-soft:#e8f0f8;
+  --code:#edf1f5;--shadow:0 16px 42px rgba(20,35,55,.08);--radius:16px;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#101720;--surface:#172230;--surface-2:#202d3c;--text:#edf3f9;--muted:#b1bfce;
+  --line:#344354;--accent:#9bc5ed;--accent-strong:#c4ddf5;--accent-soft:#263c52;
+  --code:#202d3c;--shadow:0 16px 42px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea{font:inherit}
+button,a,input,textarea{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.mono,.eyebrow,.tag,.meta,.filter{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.mono,.eyebrow,.meta{font-size:.76rem;letter-spacing:.035em}
+.muted{color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:750;letter-spacing:-.04em;color:var(--text);font-size:1.05rem}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;align-items:center;gap:26px}
+.navlinks a{font-size:.91rem;color:var(--muted);font-weight:550}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle,.menu-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 11px;cursor:pointer}
+.menu-toggle{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;font-weight:650;font-size:.91rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-primary{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+[data-theme="dark"] .btn-primary{color:#102033;background:#c4ddf5;border-color:#c4ddf5}
+.btn-secondary{background:var(--surface);color:var(--text)}
+.hero{padding:100px 0 86px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent-strong);text-transform:uppercase;font-weight:700}
+.hero h1{font-size:clamp(2.55rem,6vw,4.8rem);line-height:1.04;letter-spacing:-.065em;max-width:900px;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--accent-strong)}
+.lede{font-size:1.13rem;max-width:720px;color:var(--muted);margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:42px;color:var(--muted);font-size:.86rem}
+.status-dot{width:8px;height:8px;background:#2d9b70;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,#2d9b70 15%,transparent)}
+.section{padding:82px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+.section h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.045em;line-height:1.15;margin:8px 0}
+.section-intro{max-width:590px;color:var(--muted);margin:8px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.filter{font-size:.77rem;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong);font-weight:700}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;min-height:270px;box-shadow:0 2px 8px rgba(20,35,55,.025)}
+.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.badge{font:700 .7rem "SFMono-Regular",Consolas,monospace;color:var(--accent-strong);background:var(--accent-soft);padding:6px 8px;border-radius:6px}
+.project h3{font-size:1.24rem;letter-spacing:-.025em;margin:18px 0 8px}
+.project p{color:var(--muted);margin:0 0 18px;font-size:.94rem}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.tag{font-size:.7rem;color:var(--muted);background:var(--code);padding:5px 8px;border-radius:5px}
+.project-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px;margin-top:20px;font-size:.86rem;font-weight:650}
+.text-link{color:var(--accent-strong)}
+.empty{display:none;padding:28px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.workflow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill-group h3{font-size:1rem;margin:0 0 14px}
+.skill-group .tags{margin:0;padding:0}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}
+.about-copy{font-size:1.02rem;color:var(--muted);max-width:460px}
+.principle{padding:18px 20px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--text);margin-top:25px}
+.timeline{border-left:1px solid var(--line);padding-left:26px;margin-left:8px}
+.role{position:relative;padding:0 0 30px}
+.role:last-child{padding-bottom:0}
+.role:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--accent);left:-32px;top:7px;box-shadow:0 0 0 5px var(--bg)}
+.role h3{margin:0;font-size:1.05rem}
+.role .meta{color:var(--muted);margin:4px 0 10px}
+.role ul{padding-left:18px;margin:0;color:var(--muted);font-size:.92rem}
+.contact-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
+.contact-panel h2{margin-top:8px}
+.contact-details{display:grid;gap:14px;margin-top:24px}
+.contact-row{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.92rem}
+.copy-btn{border:0;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer;padding:2px 0}
+form{display:grid;gap:13px}
+label{font-size:.84rem;font-weight:650}
+input,textarea{width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text)}
+textarea{min-height:125px;resize:vertical}
+.form-note{font-size:.78rem;color:var(--muted);margin:0}
+.footer{padding:28px 0;color:var(--muted);font-size:.84rem}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.socials{display:flex;gap:18px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(7,15,25,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.modal[open]{display:flex}
+.modal-card{background:var(--surface);color:var(--text);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;gap:20px;align-items:start}
+.modal-close{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer}
+.modal-card h2{margin:8px 0 16px;letter-spacing:-.04em}
+.modal-card h3{font-size:1rem;margin:22px 0 5px}
+.modal-card p,.modal-card li{color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .container{width:min(100% - 32px,600px)}
+ .nav{min-height:64px}.menu-toggle{display:inline-flex}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start}
+ .navlinks.open{display:flex}.nav-actions .contact-nav{display:none}
+ .hero{padding:72px 0 64px}.section{padding:64px 0}.section-head{display:block}
+ .project-grid,.workflow-grid,.about-grid,.contact-panel{grid-template-columns:1fr}
+ .about-grid{gap:34px}.contact-panel{gap:26px;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="#home" aria-label="P V Vidya home">PV<span>.</span>VIDYA</a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#work">Work</a><a href="#skills">Skills &amp; Tools</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">☾ <span class="toggle-label">Dark</span></button>
+   <a class="btn btn-primary contact-nav" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="container">
+  <div class="eyebrow">Senior Analyst · Technical Writer</div>
+  <h1>Making complex technology <em>clear, useful,</em> and human.</h1>
+  <p class="lede">I’m P V Vidya, a technical writer focused on turning complex product and engineering concepts into documentation people can understand and act on. With <strong>[X]+ years</strong> of experience across <strong>[KEY DOMAINS]</strong>, I help teams create content that supports confident adoption and smoother workflows.</p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#work">View Writing Samples <span aria-hidden="true">↓</span></a>
+   <a class="btn btn-secondary" href="[RESUME_URL]" target="_blank" rel="noopener">Download Resume ↗</a>
+  </div>
+  <div class="hero-note"><span class="status-dot"></span><span>Clear writing. Thoughtful structure. Better product experiences.</span></div>
+ </div>
+</section>
+<section class="section" id="work">
+ <div class="container">
+  <div class="section-head">
+   <div><div class="eyebrow">Selected work</div><h2>Writing that gets work done.</h2></div>
+   <p class="section-intro">A selection of documentation projects. Replace each sample with an approved public link or an anonymised case study before publishing.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter writing samples">
+   <button class="filter" data-filter="all" aria-pressed="true">All</button>
+   <button class="filter" data-filter="api" aria-pressed="false">API &amp; SDK Docs</button>
+   <button class="filter" data-filter="guides" aria-pressed="false">User Guides &amp; Tutorials</button>
+   <button class="filter" data-filter="ia" aria-pressed="false">Information Architecture</button>
+   <button class="filter" data-filter="release" aria-pressed="false">Release Notes</button>
+  </div>
+  <div class="project-grid" id="projectGrid">
+   <article class="project" data-category="api">
+    <div class="project-top"><span class="badge">API DOCUMENTATION</span><span class="meta">01 / SAMPLE</span></div>
+    <h3>[API / SDK PROJECT TITLE]</h3>
+    <p>[Describe the developer problem and how the documentation made integration, authentication, or troubleshooting clearer. Keep to two concise lines.]</p>
+    <div class="tags"><span class="tag">OpenAPI</span><span class="tag">Markdown</span><span class="tag">Postman</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_1]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="0" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+   <article class="project" data-category="guides">
+    <div class="project-top"><span class="badge">USER GUIDE</span><span class="meta">02 / SAMPLE</span></div>
+    <h3>[USER GUIDE / TUTORIAL TITLE]</h3>
+    <p>[Explain the user task, the information gap, and how a step-by-step guide or tutorial helped users complete it.]</p>
+    <div class="tags"><span class="tag">Markdown</span><span class="tag">Screenshots</span><span class="tag">[TOOL]</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_2]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="1" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+   <article class="project" data-category="ia">
+    <div class="project-top"><span class="badge">INFORMATION ARCHITECTURE</span><span class="meta">03 / SAMPLE</span></div>
+    <h3>[DOCS PORTAL / IA PROJECT]</h3>
+    <p>[Describe a navigation, taxonomy, or findability challenge and the structural changes made to improve content discovery.]</p>
+    <div class="tags"><span class="tag">Content Audit</span><span class="tag">Taxonomy</span><span class="tag">[PLATFORM]</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_3]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="2" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+   <article class="project" data-category="release">
+    <div class="project-top"><span class="badge">RELEASE NOTES</span><span class="meta">04 / SAMPLE</span></div>
+    <h3>[PRODUCT RELEASE NOTES]</h3>
+    <p>[Summarise how engineering changes were translated into timely, audience-specific updates with clear impact and action required.]</p>
+    <div class="tags"><span class="tag">Git</span><span class="tag">Jira</span><span class="tag">[CMS]</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_4]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="3" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+   <article class="project" data-category="guides">
+    <div class="project-top"><span class="badge">TROUBLESHOOTING GUIDE</span><span class="meta">05 / SAMPLE</span></div>
+    <h3>[TROUBLESHOOTING RESOURCE]</h3>
+    <p>[Show how recurring user questions or support issues were organised into a clear diagnostic path and actionable solutions.]</p>
+    <div class="tags"><span class="tag">Knowledge Base</span><span class="tag">SME Review</span><span class="tag">[TOOL]</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_5]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="4" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+   <article class="project" data-category="api">
+    <div class="project-top"><span class="badge">DEVELOPER PORTAL</span><span class="meta">06 / SAMPLE</span></div>
+    <h3>[DEVELOPER ONBOARDING PROJECT]</h3>
+    <p>[Describe how prerequisites, quickstarts, examples, and reference content were brought together into a smoother first-use journey.]</p>
+    <div class="tags"><span class="tag">Docusaurus</span><span class="tag">GitHub</span><span class="tag">Mermaid</span></div>
+    <div class="project-foot"><span class="muted">[DOMAIN / PRODUCT]</span><a href="[SAMPLE_URL_6]" class="text-link" target="_blank" rel="noopener">View sample ↗</a></div>
+    <button class="text-link case-open" data-case="5" style="align-self:flex-start;background:none;border:0;padding:12px 0 0;cursor:pointer;font-weight:650">Read case study →</button>
+   </article>
+  </div>
+  <div class="empty" id="emptyState">No samples in this category yet.</div>
+ </div>
+</section>
+<section class="section" id="skills">
+ <div class="container">
+  <div class="eyebrow">Tools &amp; workflow</div><h2>Built for modern documentation.</h2>
+  <p class="section-intro">A practical toolkit across planning, authoring, collaboration, and publishing. Keep only the tools you have hands-on experience with.</p>
+  <div class="workflow-grid" style="margin-top:28px">
+   <div class="skill-group"><h3>01 — Docs-as-Code &amp; Version Control</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">CI/CD</span><span class="tag">Pull Requests</span></div></div>
+   <div class="skill-group"><h3>02 — Authoring &amp; Markup</h3><div class="tags"><span class="tag">Markdown</span><span class="tag">MDX</span><span class="tag">AsciiDoc</span><span class="tag">DITA</span><span class="tag">[AUTHORING TOOL]</span></div></div>
+   <div class="skill-group"><h3>03 — API &amp; Diagrams</h3><div class="tags"><span class="tag">OpenAPI / Swagger</span><span class="tag">Postman</span><span class="tag">Mermaid.js</span><span class="tag">[DIAGRAM TOOL]</span></div></div>
+   <div class="skill-group"><h3>04 — Static Site Generators &amp; Platforms</h3><div class="tags"><span class="tag">Docusaurus</span><span class="tag">MkDocs</span><span class="tag">ReadMe</span><span class="tag">[CMS / PORTAL]</span></div></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="about">
+ <div class="container">
+  <div class="eyebrow">A little context</div><h2>Good documentation is part of the product.</h2>
+  <div class="about-grid" style="margin-top:30px">
+   <div>
+    <p class="about-copy">I’m P V Vidya, a Senior Analyst and Technical Writer. I believe documentation should do more than describe features: it should help people make decisions, solve problems, and feel confident using a product. I work closely with engineering, product, QA, and support teams to turn subject-matter expertise into accurate, accessible content.</p>
+    <div class="principle">“Clarity is a feature. Structure is what makes it scalable.”</div>
+    <p class="muted" style="font-size:.88rem;margin-top:20px">Focus areas: [CLOUD / SAAS / FINTECH / DEVELOPER TOOLS / OTHER]</p>
+   </div>
+   <div class="timeline" aria-label="Professional experience timeline">
+    <article class="role"><h3>[CURRENT COMPANY] — Senior Analyst / Technical Writer</h3><div class="meta">[MONTH YEAR] — Present · [LOCATION / REMOTE]</div><ul><li>[Achievement with a real metric, e.g. reduced documentation turnaround by X%.]</li><li>[Scope of ownership: products, APIs, portals, or documentation programmes.]</li><li>[Collaboration or quality outcome supported by evidence.]</li></ul></article>
+    <article class="role"><h3>[PREVIOUS COMPANY] — [ROLE TITLE]</h3><div class="meta">[MONTH YEAR] — [MONTH YEAR] · [LOCATION]</div><ul><li>[Measurable contribution or project outcome.]</li><li>[Documentation types and teams supported.]</li></ul></article>
+    <article class="role"><h3>[EARLIER COMPANY / ROLE, IF APPLICABLE]</h3><div class="meta">[MONTH YEAR] — [MONTH YEAR]</div><ul><li>[Relevant responsibility or achievement.]</li><li>[Tools, domains, or process improvements.]</li></ul></article>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="contact">
+ <div class="container">
+  <div class="contact-panel">
+   <div>
+    <div class="eyebrow">Start a conversation</div><h2>Let’s make the complex feel simple.</h2>
+    <p class="muted">For opportunities, collaborations, or a conversation about documentation, feel free to reach out.</p>
+    <div class="contact-details">
+     <div class="contact-row"><span aria-hidden="true">✉</span><span id="emailText">[YOUR_EMAIL@example.com]</span><button class="copy-btn" id="copyEmail" type="button">Copy</button></div>
+     <div class="contact-row"><span aria-hidden="true">↗</span><a href="[LINKEDIN_URL]">LinkedIn profile</a></div>
+     <div class="contact-row"><span aria-hidden="true">⌘</span><a href="[GITHUB_URL]">GitHub profile</a></div>
+     <div class="contact-row"><span aria-hidden="true">✎</span><a href="[MEDIUM_OR_DEVTO_URL]">Articles / writing</a></div>
+    </div>
+   </div>
+   <form id="contactForm">
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+    <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="A little about what you'd like to discuss…"></textarea></div>
+    <button class="btn btn-primary" type="submit">Prepare email ↗</button>
+    <p class="form-note" id="formNote">This form opens your email app with the message ready to send. Replace the placeholder email address first.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> P V Vidya. Thoughtfully documented.</span><span class="mono">MADE FOR CLARITY · [CITY, COUNTRY]</span></div></footer>
 
+<dialog class="modal" id="caseModal" aria-labelledby="modalTitle">
+ <div class="modal-card">
+  <div class="modal-head"><div><div class="eyebrow">Case study template</div><h2 id="modalTitle">[PROJECT TITLE]</h2></div><button class="modal-close" id="modalClose" aria-label="Close case study">✕</button></div>
+  <h3>The Challenge</h3><p id="caseChallenge">[Describe the audience, problem, constraints, and why the documentation mattered.]</p>
+  <h3>My Process</h3><ul><li>[Research: reviewed existing docs, product flows, support themes, and competitor patterns.]</li><li>[SME collaboration: interviewed engineers / product owners and validated technical accuracy.]</li><li>[Drafting &amp; iteration: structured content, created examples, incorporated reviews, and tested the user journey.]</li></ul>
+  <h3>Tools Used</h3><p id="caseTools">[Markdown] · [Git / GitHub] · [OpenAPI / Postman] · [Documentation platform]</p>
+  <h3>Measurable Impact</h3><p id="caseImpact">[Insert a verified outcome: support-ticket change, onboarding time, task completion, content reuse, search success, or publishing speed. Do not publish estimates as measured results.]</p>
+  <p class="mono muted">Replace all bracketed content with verified project details before publishing.</p>
+ </div>
+</dialog>
+<script>
+const root=document.documentElement;
+const themeToggle=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('pv-theme');
+if(savedTheme) root.dataset.theme=savedTheme;
+function updateThemeButton(){
+ const dark=root.dataset.theme==='dark';
+ themeToggle.innerHTML=dark?'☀ <span class="toggle-label">Light</span>':'☾ <span class="toggle-label">Dark</span>';
+ themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+}
+updateThemeButton();
+themeToggle.addEventListener('click',()=>{
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+ localStorage.setItem('pv-theme',root.dataset.theme);updateThemeButton();
+});
+const menuToggle=document.getElementById('menuToggle'), navlinks=document.getElementById('navlinks');
+menuToggle.addEventListener('click',()=>{
+ const open=navlinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));
+const filters=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.project')];
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+ filters.forEach(f=>f.setAttribute('aria-pressed',String(f===btn)));
+ let visible=0;
+ cards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.hidden=!show;if(show)visible++});
+ document.getElementById('emptyState').style.display=visible?'none':'block';
+}));
+const caseData=[
+ ['[API / SDK PROJECT TITLE]','[Explain the developer challenge: unclear endpoint behaviour, incomplete examples, or a difficult integration path.]','[OpenAPI] · [Postman] · [Markdown] · [GitHub]','[Add verified evidence such as fewer repeat integration questions, improved task completion, or reduced time-to-first-call.]'],
+ ['[USER GUIDE / TUTORIAL TITLE]','[Explain the user task and what made the existing workflow difficult to follow.]','[Markdown] · [Screenshot tool] · [Docs platform]','[Add a verified result such as improved task success or fewer how-to support requests.]'],
+ ['[DOCS PORTAL / IA PROJECT]','[Explain the content discovery or navigation problem and the audience affected.]','[Content audit] · [Taxonomy] · [Analytics tool]','[Add a verified search, navigation, or content-findability result.]'],
+ ['[PRODUCT RELEASE NOTES]','[Explain the release communication challenge, audiences, and review constraints.]','[Git] · [Jira] · [CMS]','[Add a verified improvement in release publishing time, accuracy, or readership.]'],
+ ['[TROUBLESHOOTING RESOURCE]','[Explain the recurring issue and how a diagnostic guide helped users find a resolution.]','[Knowledge base] · [SME review] · [Analytics]','[Add a verified change in ticket volume, resolution time, or self-service success.]'],
+ ['[DEVELOPER ONBOARDING PROJECT]','[Explain the friction new developers experienced and the content journey you redesigned.]','[Docusaurus] · [GitHub] · [Mermaid]','[Add a verified onboarding or adoption measure.]']
+];
+const modal=document.getElementById('caseModal');
+document.querySelectorAll('.case-open').forEach(btn=>btn.addEventListener('click',()=>{
+ const d=caseData[Number(btn.dataset.case)];
+ document.getElementById('modalTitle').textContent=d[0];
+ document.getElementById('caseChallenge').textContent=d[1];
+ document.getElementById('caseTools').textContent=d[2];
+ document.getElementById('caseImpact').textContent=d[3];
+ modal.showModal();
+}));
+document.getElementById('modalClose').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+document.getElementById('copyEmail').addEventListener('click',async()=>{
+ const email=document.getElementById('emailText').textContent.trim();
+ const btn=document.getElementById('copyEmail');
+ if(email.includes('[')){btn.textContent='Add email first';return}
+ try{await navigator.clipboard.writeText(email);btn.textContent='Copied!';}
+ catch{btn.textContent='Copy unavailable';}
+ setTimeout(()=>btn.textContent='Copy',1800);
+});
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const emailTo=document.getElementById('emailText').textContent.trim();
+ if(emailTo.includes('[')){document.getElementById('formNote').textContent='Please replace [YOUR_EMAIL@example.com] with your real email address before using the form.';return}
+ const data=new FormData(e.currentTarget);
+ const subject=encodeURIComponent('Portfolio enquiry from '+data.get('name'));
+ const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
+ window.location.href=`mailto:${emailTo}?subject=${subject}&body=${body}`;
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
